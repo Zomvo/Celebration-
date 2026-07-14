@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy 1 Month Anniversary, Mochi!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Playfair+Display:ital,wght=0,400..700;1,400..700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ffb7b2;
+            --deep-rose: #ff6b6b;
+            --soft-gold: #ffe5b4;
+            --text-color: #4a4a4a;
+            --bg-watercolor: linear-gradient(135deg, #fff5f5 0%, #fff0f5 50%, #ffe4e1 100%);
+            --flower-color: #ffccd5;
+            --flower-center: #ffe5b4;
+            --vintage-paper: #fffcf7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-watercolor);
+            color: var(--text-color);
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* --- Custom CSS Flowers Core Blueprint --- */
+        .custom-flower {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            z-index: 5;
+            animation: flowerFloat 6s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .custom-flower .petal {
+            position: absolute;
+            background: var(--flower-color);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.5);
+        }
+
+        .petal-1 { top: 0; left: 11px; }
+        .petal-2 { top: 10px; right: 0; }
+        .petal-3 { bottom: 0; left: 19px; }
+        .petal-4 { bottom: 0; left: 3px; }
+        .petal-5 { top: 10px; left: 0; }
+
+        .flower-center {
+            position: absolute;
+            top: 11px;
+            left: 11px;
+            width: 18px;
+            height: 18px;
+            background: var(--flower-center);
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        }
+
+        .fl-rose { --flower-color: #ff8fa3; }
+        .fl-pale { --flower-color: #ffe3e8; }
+        
+        @keyframes flowerFloat {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-15px) rotate(15deg); }
+        }
+
+        /* --- 1. FLOATING ENTRANCE SCREEN CONTAINER --- */
+        #entrance-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ffe4e1 0%, #fff0f5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 1.5rem;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .welcome-floating-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 182, 193, 0.6);
+            border-radius: 28px;
+            padding: 3.5rem 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.15);
+            position: relative;
+            z-index: 10;
+            animation: floatingModule 4s ease-in-out infinite;
+        }
+
+        @keyframes floatingModule {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        #entrance-screen h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--deep-rose);
+            margin-bottom: 2.5rem;
+            line-height: 1.3;
+        }
+
+        .unlock-btn {
+            background: linear-gradient(45deg, var(--deep-rose), #ff8b8b);
+            color: white;
+            border: none;
+            padding: 1.2rem 3.5rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .unlock-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.5);
+        }
+
+        /* --- 2. MAIN HOME PAGE SECTION --- */
+        #main-home-view {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+            min-height: 100vh;
+            position: relative;
+            padding: 4rem 1.5rem;
+        }
+
+        #main-home-view::after {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px dashed rgba(255, 107, 107, 0.25);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 10px;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 0.5rem;
+            word-wrap: break-word;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #7d7d7d;
+            font-style: italic;
+        }
+
+        .home-card {
+            max-width: 750px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 15px 40px rgba(255, 183, 178, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            position: relative;
+        }
+
+        .home-card-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #444;
+            line-height: 1.9;
+        }
+
+        .interactive-nav-group {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-trigger-btn {
+            background: linear-gradient(45deg, var(--deep-rose), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 1.1rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 240px;
+        }
+
+        .nav-trigger-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.45);
+        }
+
+        /* --- 3. PREMIUM FULL-SCREEN LETTER SCROLL --- */
+        #letter-view {
+            display: none;
+            min-height: 100vh;
+            padding: 4rem 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .parchment-scroll {
+            background: var(--vintage-paper);
+            border: 2px solid #f2e1d2;
+            box-shadow: 0 20px 50px rgba(140, 98, 57, 0.12);
+            border-radius: 16px;
+            max-width: 750px;
+            width: 100%;
+            padding: 4rem 3rem;
+            position: relative;
+        }
+
+        .parchment-scroll::before {
+            content: '';
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid #eadecf;
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            color: #8c6239;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .letter-body {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #4a423a;
+            text-align: justify;
+        }
+
+        .letter-body p {
+            margin-bottom: 1.5rem;
+            text-indent: 1.5rem;
+        }
+
+        .letter-flower-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 3rem 0 1.5rem 0;
+        }
+
+        .divider-line {
+            width: 100px;
+            height: 1px;
+            background-color: #e3d3c2;
+        }
+
+        .signature-block {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--deep-rose);
+            margin-top: 1rem;
+        }
+
+        /* --- 4. HANGING CLOTHESLINE GALLERY VIEW --- */
+        #gallery-view {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            padding: 5rem 1.5rem;
+        }
+
+        .gallery-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--deep-rose);
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .clothesline-container {
+            width: 100%;
+            max-width: 950px;
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+            position: relative;
+        }
+
+        .clothesline {
+            position: relative;
+            width: 100%;
+            height: 2px;
+            background: #dcd0c0;
+        }
+
+        .hanging-photo {
+            position: absolute;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-left-sway {
+            left: 5%;
+            transform-origin: top center;
+            animation: swayPhotoLeft 4.2s ease-in-out infinite alternate;
+        }
+
+        .photo-center-sway {
+            left: 50%;
+            transform-origin: top center;
+            animation: swayPhotoCenter 3.8s ease-in-out infinite alternate;
+        }
+
+        .photo-right-sway {
+            right: 5%;
+            transform-origin: top center;
+            animation: swayPhotoRight 4.5s ease-in-out infinite alternate;
+        }
+
+        .peg {
+            width: 8px;
+            height: 18px;
+            background: #b5a48c;
+            border-radius: 2px;
+            position: relative;
+            z-index: 10;
+            top: -8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .polaroid-frame {
+            background: white;
+            padding: 12px 12px 28px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            border: 1px solid #f0f0f0;
+            transform: translateY(8px);
+            text-align: center;
+        }
+
+        .polaroid-frame img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid-caption {
+            margin-top: 12px;
+            font-family: 'Pacifico', cursive;
+            color: var(--deep-rose);
+            font-size: 0.95rem;
+        }
+
+        /* Dedicated individual sway variations */
+        @keyframes swayPhotoLeft {
+            0% { transform: rotate(-4deg); }
+            100% { transform: rotate(2deg); }
+        }
+        @keyframes swayPhotoCenter {
+            0% { transform: translateX(-50%) rotate(-2deg); }
+            100% { transform: translateX(-50%) rotate(2deg); }
+        }
+        @keyframes swayPhotoRight {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(4deg); }
+        }
+
+        /* --- FLOATING GLOBAL CONTROL UI BUTTONS --- */
+        .global-back-btn {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            color: var(--deep-rose);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .global-back-btn:hover {
+            transform: scale(1.05);
+            background: #fff0f2;
+        }
+
+        #heart-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .pos-1 { top: 6%; left: 5%; transform: scale(1.1); animation-delay: 0s; }
+        .pos-2 { top: 12%; right: 6%; transform: scale(0.9); animation-delay: 1.5s; }
+        .pos-3 { bottom: 8%; left: 4%; transform: scale(1.2); animation-delay: 0.7s; }
+        .pos-4 { bottom: 10%; right: 5%; transform: scale(1); animation-delay: 2.2s; }
+
+        /* ==================================================== */
+        /* ============ 📱 TABLET & PHONE STYLING ============= */
+        /* ==================================================== */
+        
+        @media (max-width: 850px) {
+            /* 1. Global typography and alignments */
+            header h1 {
+                font-size: 2.6rem;
+            }
+            .gallery-title {
+                font-size: 2.5rem;
+                margin-bottom: 2rem;
+            }
+            #entrance-screen h2 {
+                font-size: 2rem;
+                margin-bottom: 1.8rem;
+            }
+            .welcome-floating-box {
+                padding: 2.5rem 1.5rem;
+            }
+
+            /* 2. Responsive Cards & Scroll Layouts */
+            .home-card {
+                padding: 2.2rem 1.5rem;
+            }
+            .home-card-text {
+                font-size: 1.1rem;
+                line-height: 1.7;
+            }
+            .parchment-scroll {
+                padding: 3rem 1.5rem;
+            }
+            .letter-title {
+                font-size: 2.2rem;
+            }
+            .letter-body {
+                font-size: 1.05rem;
+                line-height: 1.7;
+                text-align: left;
+            }
+            .divider-line {
+                width: 60px;
+            }
+
+            /* 3. DYNAMIC CLOTHESLINE TRANSFORMATION (Horizontal -> Vertical Hanging Rope) */
+            .clothesline-container {
+                gap: 1.5rem;
+                align-items: center;
+                height: auto;
+                margin-top: 1rem;
+            }
+            .clothesline {
+                position: absolute;
+                width: 2px;
+                height: 100%;
+                left: 50%;
+                top: 0;
+                transform: translateX(-50%);
+                background: #dcd0c0;
+            }
+            .hanging-photo {
+                position: relative;
+                top: auto;
+                left: auto !important;
+                right: auto !important;
+                margin: 1.5rem 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* Overwrite transform center positioning with responsive swaying */
+            .photo-left-sway {
+                animation: swayPhotoMobileLeft 4.5s ease-in-out infinite alternate;
+            }
+            .photo-center-sway {
+                animation: swayPhotoMobileCenter 4s ease-in-out infinite alternate;
+            }
+            .photo-right-sway {
+                animation: swayPhotoMobileRight 4.2s ease-in-out infinite alternate;
+            }
+
+            .polaroid-frame {
+                padding: 10px 10px 22px 10px;
+            }
+            .polaroid-frame img {
+                width: 155px;
+                height: 155px;
+            }
+
+            /* Adjusted sways designed strictly for vertical center lines */
+            @keyframes swayPhotoMobileLeft {
+                0% { transform: rotate(-3deg); }
+                100% { transform: rotate(3deg); }
+            }
+            @keyframes swayPhotoMobileCenter {
+                0% { transform: rotate(3deg); }
+                100% { transform: rotate(-2deg); }
+            }
+            @keyframes swayPhotoMobileRight {
+                0% { transform: rotate(-2deg); }
+                100% { transform: rotate(4deg); }
+            }
+            
+            /* UI Controls repositioned for thumbs reach on mobile */
+            .global-back-btn {
+                top: auto;
+                bottom: 25px;
+                left: 25px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2.1rem;
+            }
+            header p {
+                font-size: 0.95rem;
+            }
+            #entrance-screen h2 {
+                font-size: 1.7rem;
+            }
+            .home-card-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            .parchment-scroll {
+                padding: 2.2rem 1.1rem;
+            }
+            .letter-body p {
+                text-indent: 1rem;
+                margin-bottom: 1.2rem;
+            }
+            .signature-block {
+                font-size: 1.5rem;
+            }
+            .nav-trigger-btn {
+                font-size: 1rem;
+                padding: 1rem 1.8rem;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="heart-canvas"></canvas>
+
+    <button class="global-back-btn" id="globalBackBtn" onclick="navigateToHome()"><i class="fa-solid fa-chevron-left"></i></button>
+
+    <div id="entrance-screen">
+        <div class="custom-flower fl-rose pos-1"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+        <div class="custom-flower fl-pale pos-2"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+        
+        <div class="welcome-floating-box">
+            <div class="custom-flower fl-rose" style="top:-15px; left:-15px; transform:scale(0.8);"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+            <div class="custom-flower fl-pale" style="bottom:-15px; right:-15px; transform:scale(0.8);"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+
+            <h2>Hey Mochi, do you want to see a surprise? 👀</h2>
+            <button class="unlock-btn" onclick="revealHome()">Yes, show me! 🎉</button>
+        </div>
+    </div>
+
+    <div id="main-home-view">
+        <div class="custom-flower fl-rose pos-1"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+        <div class="custom-flower fl-pale pos-2"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+        <div class="custom-flower fl-pale pos-3"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+        <div class="custom-flower fl-rose pos-4"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+
+        <header>
+            <h1>Happy 1-Month Anniversary! 🥂</h1>
+            <p>From Mike to Mochi — Our First Milestone as Husband & Wife</p>
+        </header>
+
+        <div class="home-card">
+            <div class="custom-flower fl-rose" style="top:15px; left:15px; transform:scale(0.8);"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+            <div class="custom-flower fl-pale" style="top:15px; right:15px; transform:scale(0.8);"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+
+            <h2 style="font-family:'Dancing Script', cursive; font-size: 2.2rem; color: var(--deep-rose); margin-bottom: 1.5rem;">Happy One Month, Caitlin! ❤️</h2>
+            <p class="home-card-text">
+                Happy anniversary, my beautiful Mochi! I honestly can't believe it’s already been a full month since we got married (E-marriage). They say the first month of marriage is all about adjustment, but honestly, waking up next to you every day has been the easiest, happiest thing I’ve ever done. I love you 3000, and yes, I even love you enough to let you have the final say on what we watch on TV (most of the time) if we were together. Click the buttons below, I put a couple of special things together just for you!
+            </p>
+
+            <div class="interactive-nav-group">
+                <button class="nav-trigger-btn" onclick="showSection('gallery-view')"><i class="fa-solid fa-camera-retro"></i> View Our Special Photos</button>
+                <button class="nav-trigger-btn" onclick="showSection('letter-view')"><i class="fa-solid fa-envelope-open-text"></i> Read My Letter to You</button>
+            </div>
+        </div>
+
+        <footer>
+            Made with ❤️ by Mike for Mochi | © 2026
+        </footer>
+    </div>
+
+    <div id="letter-view">
+        <div class="parchment-scroll">
+            <div class="custom-flower fl-rose" style="top:25px; left:25px; transform:scale(0.85); opacity:0.8;"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+            <div class="custom-flower fl-pale" style="bottom:25px; right:25px; transform:scale(0.85); opacity:0.8; rotate: 180deg;"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+
+            <h2 class="letter-title">My Heart on Paper</h2>
+            <div class="letter-body">
+                <p>My Dearest Mochi,</p>
+                <p>Honestly, it feels unbelievable that an entire month has passed by since we became husband and wife. Indeed, they say that time flies away when you are happy; however, the past month has literally been an entire whirlwind of joyous events and perfect days spent by the side of the person that I have been dreaming of.</p>
+                <p>Indeed, there are those little reminders each and every day reminding me that I am a very lucky person as I have found such an amazing wife who brightens up my life. The days that we spend together are filled with laughter and happiness thanks to you, so thank you for bringing this feeling into my life and for being such an adorable, sweet person.</p>
+                <p>Indeed, the past month has been the most amazing month in my life, which made me feel very happy about all of those thousands of months that we have in front of us. We are just starting this incredible adventure, and I swear to love you, to support you, and to bring a smile onto your face each day. Happy 1st month anniversary, my lovely wife!</p>
+                
+                <div class="letter-flower-divider">
+                    <div class="divider-line"></div>
+                    <div class="custom-flower fl-rose" style="position:relative; display:inline-block; top:0; left:0; transform:scale(0.7);"><div class="petal petal-1"></div><div class="petal petal-2"></div><div class="petal petal-3"></div><div class="petal petal-4"></div><div class="petal petal-5"></div><div class="flower-center"></div></div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <div class="signature-block">
+                    All my love, forever,<br>
+                    Mike (Ashish) ❤️
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery-view">
+        <h2 class="gallery-title">Captured Moments</h2>
+        
+        <div class="clothesline-container">
+            <div class="clothesline"></div>
+            
+            <div class="hanging-photo photo-left-sway">
+                <div class="peg"></div>
+                <div class="polaroid-frame" style="rotate: -3deg;">
+                    <img src="Images/first.png" alt="Memory 1" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600'">
+                    <div class="polaroid-caption">My Beautiful Mochi ✨</div>
+                </div>
+            </div>
+
+            <div class="hanging-photo photo-center-sway">
+                <div class="peg"></div>
+                <div class="polaroid-frame" style="rotate: -1deg;">
+                    <img src="Images/US.png" alt="Memory 3" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600'">
+                    <div class="polaroid-caption">Us ❤️</div>
+                </div>
+            </div>
+
+            <div class="hanging-photo photo-right-sway">
+                <div class="peg"></div>
+                <div class="polaroid-frame" style="rotate: 4deg;">
+                    <img src="Images/last.jpg" alt="Memory 2" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=600'">
+                    <div class="polaroid-caption">Muahhhhhhh 🥰</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('heart-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class HeartParticle {
+            constructor(x, y) {
+                this.x = x || canvas.width / 2;
+                this.y = y || canvas.height / 2;
+                this.size = Math.random() * 12 + 8;
+                this.speedY = Math.random() * -5 - 2;
+                this.speedX = Math.random() * 6 - 3;
+                this.color = `hsl(${Math.random() * 30 + 340}, 100%, ${Math.random() * 20 + 65}%)`;
+                this.opacity = 1;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                const d = this.size;
+                ctx.moveTo(this.x, this.y + d / 4);
+                ctx.quadraticCurveTo(this.x, this.y, this.x + d / 4, this.y);
+                ctx.quadraticCurveTo(this.x + d / 2, this.y, this.x + d / 2, this.y + d / 4);
+                ctx.quadraticCurveTo(this.x + d / 2, this.y, this.x + d * 3/4, this.y);
+                ctx.quadraticCurveTo(this.x + d, this.y, this.x + d, this.y + d / 4);
+                ctx.quadraticCurveTo(this.x + d, this.y + d / 2, this.x + d * 3/4, this.y + d * 3/4);
+                ctx.lineTo(this.x + d / 2, this.y + d);
+                ctx.lineTo(this.x + d / 4, this.y + d * 3/4);
+                ctx.quadraticCurveTo(this.x, this.y + d / 2, this.x, this.y + d / 4);
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity -= 0.012;
+            }
+        }
+
+        function triggerConfettiBurst() {
+            for (let i = 0; i < 70; i++) {
+                particles.push(new HeartParticle(window.innerWidth / 2, window.innerHeight / 2));
+            }
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.update();
+                p.draw();
+                if (p.opacity <= 0) particles.splice(idx, 1);
+            });
+            if (particles.length > 0) requestAnimationFrame(animate);
+        }
+
+        function revealHome() {
+            triggerConfettiBurst();
+            const entrance = document.getElementById('entrance-screen');
+            entrance.style.opacity = '0';
+            entrance.style.visibility = 'hidden';
+
+            const homeView = document.getElementById('main-home-view');
+            homeView.style.display = 'block';
+            setTimeout(() => { homeView.style.opacity = '1'; }, 50);
+        }
+
+        function showSection(sectionId) {
+            triggerConfettiBurst();
+            document.getElementById('main-home-view').style.display = 'none';
+            
+            const target = document.getElementById(sectionId);
+            target.style.display = 'flex';
+            document.getElementById('globalBackBtn').style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateToHome() {
+            document.getElementById('letter-view').style.display = 'none';
+            document.getElementById('gallery-view').style.display = 'none';
+            document.getElementById('globalBackBtn').style.display = 'none';
+            
+            const homeView = document.getElementById('main-home-view');
+            homeView.style.display = 'block';
+            window.scrollTo({ top: 0 });
+        }
+    </script>
+</body>
+</html>
